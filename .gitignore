@@ -13,6 +13,9 @@ data/external/*
 !data/raw/.gitkeep
 !data/external/.gitkeep
 
+# Locally stored source paper; not redistributed through the public repository.
+docs/Shao_et_al_2026_Cell_Medicago_nodule_spatial_transcriptomics.pdf
+
 # Intermediate objects are reproducible from the notebook.
 results/intermediate/
 build/
