@@ -1,0 +1,507 @@
+{
+  "generated_on": "2026-12-03",
+  "paper": {
+    "title": "Spatiotemporal co-transcriptomics uncovers coordinated rhizobia-legume stress programs supporting nitrogen fixation in Medicago",
+    "journal": "Cell",
+    "year": 2026,
+    "doi": "10.1016/j.cell.2026.07.033"
+  },
+  "author_code": {
+    "repository": "https://github.com/XiangSH111/Legume_Spatial_Atlas",
+    "commit": "2bc183e224e9c981bcd6d0e90b002fc624155264",
+    "original_cell_cluster_sample": "FP200000343BR_C4_5_P4",
+    "execution_status": "completed with three documented Seurat 6 compatibility patches"
+  },
+  "data": {
+    "public_nodule_files": 20,
+    "public_nodule_bins": 20883,
+    "shared_nodule_genes": 40160,
+    "table_s1_cells": 20841,
+    "public_bins_minus_table_s1": 42,
+    "root_tip_files": 4,
+    "root_tip_bins": 5035,
+    "files": [
+      {
+        "path": "data/full_nodule/audit.csv",
+        "bytes": 3309,
+        "sha256": "9861c7d0a4138701487a3bfef206e4a49244d58f28715a8cb02c51c09799efbb"
+      },
+      {
+        "path": "data/full_nodule/FP200000343BR_C4_10_P5.h5ad",
+        "bytes": 2989803,
+        "sha256": "f9efc59a567b985778418c076667de8a7e229d0d358dcaad7cb552cd27c56f2b"
+      },
+      {
+        "path": "data/full_nodule/FP200000343BR_C4_12_P4.h5ad",
+        "bytes": 5329962,
+        "sha256": "9e8f3e382bd743b7d2fac321e659be778f4819d7b2726f833faafe819ad3ea0f"
+      },
+      {
+        "path": "data/full_nodule/FP200000343BR_C4_15_P4.h5ad",
+        "bytes": 3538265,
+        "sha256": "9504d59f5e302d8c59f324557e533c1279300d5770d63ef8910d9c1eef7a9fd1"
+      },
+      {
+        "path": "data/full_nodule/FP200000343BR_C4_2_P4.h5ad",
+        "bytes": 4570339,
+        "sha256": "de77a9efce2074c85476664e3d5001f1136117af8bc2df4a5abb934520ebd3c6"
+      },
+      {
+        "path": "data/full_nodule/FP200000343BR_C4_3_P5.h5ad",
+        "bytes": 4551810,
+        "sha256": "949ee41ff01c4cf49f42b8602b21f4617406b330fc4a4cb32b72d0a0867aae53"
+      },
+      {
+        "path": "data/full_nodule/FP200000343BR_C4_5_P4.h5ad",
+        "bytes": 3972567,
+        "sha256": "9e29cd107012c4fadff9f27c27623115fee542d6593a2150a4a9f41baa068f9f"
+      },
+      {
+        "path": "data/full_nodule/FP200000343BR_E3_P5_P5.h5ad",
+        "bytes": 5532042,
+        "sha256": "1589803df66355b2edd37b29e052184800bf245c9cdf69b357260ea0420d4113"
+      },
+      {
+        "path": "data/full_nodule/FP200000569BR_C3_bottom1_P4.h5ad",
+        "bytes": 8556638,
+        "sha256": "b30262f9c0a7380a3717b38d653f7e9487176cbed6548292efe7549d40bcd39a"
+      },
+      {
+        "path": "data/full_nodule/FP200000569BR_C3_top5_P4.h5ad",
+        "bytes": 8160210,
+        "sha256": "2deba8c455e7986c9ffbb400d8748d82b45f23a22ce54af9aa16ac9387454af0"
+      },
+      {
+        "path": "data/full_nodule/FP200000569BR_C5_bottom4_MXP3.h5ad",
+        "bytes": 11070767,
+        "sha256": "e2317b64725cf6032214822dfce9a8debbd6a5e0ecfd4f90f954a3992fd5caac"
+      },
+      {
+        "path": "data/full_nodule/FP200000569BR_C5_bottom5_MXP4.h5ad",
+        "bytes": 6230499,
+        "sha256": "8bf57438b385b4c986e28434a5e17d277e9544da877772e7ead3643f441a520c"
+      },
+      {
+        "path": "data/full_nodule/FP200000569BR_C5_top3_P4.h5ad",
+        "bytes": 6740456,
+        "sha256": "63692586fb063f4e7e1ae34a5edaa37977ef8f4946850514aa7126a6fff44cfd"
+      },
+      {
+        "path": "data/full_nodule/FP200000569BR_C5_top5_P3.h5ad",
+        "bytes": 9635748,
+        "sha256": "247a3f8bfa3e019bb813a15c72d50abc54c2310b5123b35a18658f28dacb715d"
+      },
+      {
+        "path": "data/full_nodule/FP200000598BR_D4_MX_P1_1.h5ad",
+        "bytes": 3555394,
+        "sha256": "9d46a3bccd0615c0e19d560909c084adc7f3b976d82acfb09b43209414041755"
+      },
+      {
+        "path": "data/full_nodule/FP200000598BR_D4_MX_P1_2.h5ad",
+        "bytes": 3381731,
+        "sha256": "2f95d5d7e978fa78c71ac4dcd96da3bfcb48cca2d995e34c5cf7912e766575f0"
+      },
+      {
+        "path": "data/full_nodule/manifest.csv",
+        "bytes": 2225,
+        "sha256": "06286f74d5fa0e81fb1ac51c0cc147027c48b596020884512904432ef42cbdaa"
+      },
+      {
+        "path": "data/full_nodule/P2_SS200000127BL_B2_1_MXP2.h5ad",
+        "bytes": 5756604,
+        "sha256": "06f44fbecd7241ade79f4042db82605d4816b5a693a05e6916487c7e08b22c0c"
+      },
+      {
+        "path": "data/full_nodule/P3_SS200000127BL_B2_2_MXP3.h5ad",
+        "bytes": 8457977,
+        "sha256": "45c721fa8b5610d3d5fea833f8c2bb992c2a369ae2d1d626a28f8e1675c773e5"
+      },
+      {
+        "path": "data/full_nodule/SS200000127BL_B2_MX_P2_4.h5ad",
+        "bytes": 6489163,
+        "sha256": "c69b92efcb93f10e2ecf98b0b4cd608f0610fcf80bb8fa6971ccd8c8aada18c2"
+      },
+      {
+        "path": "data/full_nodule/SS200000127BL_B2_MX_P3_3.h5ad",
+        "bytes": 8298590,
+        "sha256": "2368076af53178581b6da1376eb8b7a63e6f4aa955805d7caceb83a4b11dbf6a"
+      },
+      {
+        "path": "data/full_nodule/SS200000170BR_E5_MXP1_4.h5ad",
+        "bytes": 2178542,
+        "sha256": "efec6e08a7930e399544da5fde9fb7a0ec933e866b0a0e77eef1d90734adedbe"
+      },
+      {
+        "path": "data/root_tip/BIN40A202210080018_new.h5ad",
+        "bytes": 15643514,
+        "sha256": "da9e1ed5e4101d7d2a95d2a7d35f5e2a385db3fe7de76bd2a261deb82fdaf2c9"
+      },
+      {
+        "path": "data/root_tip/BIN40A202210080019_new.h5ad",
+        "bytes": 10428467,
+        "sha256": "ea650daeb88b99c25f868e6e95bb4bd492d3278b78de7d1e4303af7ad4ca0da7"
+      },
+      {
+        "path": "data/root_tip/BIN40A202210080020_new.h5ad",
+        "bytes": 12083635,
+        "sha256": "8b6173bceb362573feabd3639445354852e2a749b8ac6f1d51d2593675b3237c"
+      },
+      {
+        "path": "data/root_tip/BIN40A202210080021_new.h5ad",
+        "bytes": 11779394,
+        "sha256": "188a5d87f483930e8c87933685a92cff73f3261ec225b99086000216f971772d"
+      },
+      {
+        "path": "data/external/cell2026_mmc1.pdf",
+        "bytes": 24821664,
+        "sha256": "861530b3371c8f8501d14e3b94e02b0a25050717d43290eacec3c433a6393f50"
+      },
+      {
+        "path": "data/external/cell2026_mmc2.xlsx",
+        "bytes": 8817432,
+        "sha256": "9a9fd5b6c21d71802d6011139ab8bf7d8df89a6b4c0b356fd1a02e09ca5f004a"
+      },
+      {
+        "path": "data/external/cell2026_mmc3.xlsx",
+        "bytes": 1048080,
+        "sha256": "4156600043b01aeefadfa5b0fce99e76c75c6df2560fbca641a97d05ec3e9fc6"
+      },
+      {
+        "path": "data/external/cell2026_mmc4.xlsx",
+        "bytes": 38263,
+        "sha256": "8b5ba80dcf530e8ec8d471a0af0bc8ebb7df081fd8a4ddd6efa7b6c76f898423"
+      },
+      {
+        "path": "data/external/cell2026_mmc5.xlsx",
+        "bytes": 13072243,
+        "sha256": "4c42abb9325884608d5e5664846ee9100c1d363a657014bf7e77bbdc81799a30"
+      },
+      {
+        "path": "data/external/cell2026_mmc6.xlsx",
+        "bytes": 10919,
+        "sha256": "d8304cacea36c92808612c9e5f1069ab756773a767fdb183269974c24b35d3c3"
+      },
+      {
+        "path": "data/external/Mt_gene_Acronyms_IDs_latest.xlsx",
+        "bytes": 354171,
+        "sha256": "7a6a8bfcbcfeb8ce19573cfb93c699f4d50056fc262464a2815cd4dbb6047fb0"
+      }
+    ]
+  },
+  "integration": {
+    "method": "Seurat 6.0.1 + Harmony 2.0.5, 2,000 HVGs, 30 PCs, resolution 0.5",
+    "cells": 20883,
+    "clusters": 19,
+    "author_tissue_labels": 9,
+    "ari_vs_author_tissue": 0.06717,
+    "nmi_vs_author_tissue": 0.17437
+  },
+  "coverage": {
+    "levels": {
+      "not possible": 9,
+      "partial": 7,
+      "reproduced": 5,
+      "published-data replot": 4
+    },
+    "rows": 25
+  },
+  "figures": [
+    {
+      "file": "A1_global_umap_by_tissue.pdf",
+      "bytes": 1218282,
+      "pages": 1
+    },
+    {
+      "file": "A2_global_umap_by_phase.pdf",
+      "bytes": 1192940,
+      "pages": 1
+    },
+    {
+      "file": "A3_global_umap_clusters.pdf",
+      "bytes": 1233893,
+      "pages": 1
+    },
+    {
+      "file": "A4_stage_composition.pdf",
+      "bytes": 5251,
+      "pages": 1
+    },
+    {
+      "file": "A5_sample_qc.pdf",
+      "bytes": 6301,
+      "pages": 1
+    },
+    {
+      "file": "A6_rhizobia_spatial_main.pdf",
+      "bytes": 89884,
+      "pages": 1
+    },
+    {
+      "file": "A7_rhizobia_spatial_all_samples.pdf",
+      "bytes": 288496,
+      "pages": 1
+    },
+    {
+      "file": "A8_spatial_tissue_all_samples.pdf",
+      "bytes": 303497,
+      "pages": 1
+    },
+    {
+      "file": "B1_mfuzz_meristem.pdf",
+      "bytes": 25081,
+      "pages": 1
+    },
+    {
+      "file": "B1b_meristem_heatmap.pdf",
+      "bytes": 28973,
+      "pages": 1
+    },
+    {
+      "file": "B2_marker_dotplot.pdf",
+      "bytes": 26322,
+      "pages": 1
+    },
+    {
+      "file": "B3_marker_heatmap.pdf",
+      "bytes": 7663,
+      "pages": 1
+    },
+    {
+      "file": "B4_stage_alluvial.pdf",
+      "bytes": 16939,
+      "pages": 1
+    },
+    {
+      "file": "B5_rhizobium_fraction_by_stage.pdf",
+      "bytes": 98452,
+      "pages": 1
+    },
+    {
+      "file": "B6_rhizobial_mfuzz.pdf",
+      "bytes": 90826,
+      "pages": 1
+    },
+    {
+      "file": "B7_candidate_tf_spatial.pdf",
+      "bytes": 160135,
+      "pages": 1
+    },
+    {
+      "file": "C1_coexpression_module_sizes.pdf",
+      "bytes": 4609,
+      "pages": 1
+    },
+    {
+      "file": "C2_coexpression_go.pdf",
+      "bytes": 9536,
+      "pages": 1
+    },
+    {
+      "file": "C3_wgcna_gene_categories.pdf",
+      "bytes": 4408,
+      "pages": 1
+    },
+    {
+      "file": "C4_wgcna_go.pdf",
+      "bytes": 6387,
+      "pages": 1
+    },
+    {
+      "file": "C5_developmental_GO.pdf",
+      "bytes": 8299,
+      "pages": 1
+    },
+    {
+      "file": "D1_root_tip_spatial.pdf",
+      "bytes": 72087,
+      "pages": 1
+    },
+    {
+      "file": "D2_root_vs_nodule_umap.pdf",
+      "bytes": 1390301,
+      "pages": 1
+    },
+    {
+      "file": "D3_wgcna_network_heatmap.pdf",
+      "bytes": 1183678,
+      "pages": 1
+    },
+    {
+      "file": "D4_wgcna_module_trait.pdf",
+      "bytes": 7107,
+      "pages": 1
+    },
+    {
+      "file": "E1_tf_target_counts.pdf",
+      "bytes": 4277,
+      "pages": 1
+    },
+    {
+      "file": "E2_tf_srdx_deg.pdf",
+      "bytes": 4482,
+      "pages": 1
+    },
+    {
+      "file": "E3_target_go.pdf",
+      "bytes": 6827,
+      "pages": 1
+    },
+    {
+      "file": "E4_tf_target_spatial_programs.pdf",
+      "bytes": 8743,
+      "pages": 1
+    }
+  ],
+  "tables": [
+    {
+      "file": "author_code_commit.txt",
+      "bytes": 42
+    },
+    {
+      "file": "author_code_manifest.tsv",
+      "bytes": 986
+    },
+    {
+      "file": "author_coexpression_module_sizes.csv",
+      "bytes": 474
+    },
+    {
+      "file": "author_region_marker_average_expression.csv",
+      "bytes": 5179
+    },
+    {
+      "file": "author_wgcna_gene_categories.csv",
+      "bytes": 128
+    },
+    {
+      "file": "cluster_annotation.csv",
+      "bytes": 474
+    },
+    {
+      "file": "integrated_cell_metadata.csv",
+      "bytes": 5943191
+    },
+    {
+      "file": "meristem_candidate_genes.csv",
+      "bytes": 155
+    },
+    {
+      "file": "mfuzz_cluster_sizes.csv",
+      "bytes": 138
+    },
+    {
+      "file": "mfuzz_meristem_gene_clusters.txt",
+      "bytes": 69091
+    },
+    {
+      "file": "mfuzz_rhizobial_cluster_sizes.csv",
+      "bytes": 67
+    },
+    {
+      "file": "mfuzz_rhizobial_gene_clusters.csv",
+      "bytes": 519979
+    },
+    {
+      "file": "representative_sections.csv",
+      "bytes": 191
+    },
+    {
+      "file": "reproduction_coverage.csv",
+      "bytes": 4765
+    },
+    {
+      "file": "root_vs_nodule_top_markers.csv",
+      "bytes": 5656
+    },
+    {
+      "file": "sample_qc_summary.csv",
+      "bytes": 1382
+    },
+    {
+      "file": "stage_host_rhizobium_summary.csv",
+      "bytes": 402
+    },
+    {
+      "file": "stage_tissue_composition.csv",
+      "bytes": 1767
+    },
+    {
+      "file": "stage_tissue_composition_wide.csv",
+      "bytes": 916
+    },
+    {
+      "file": "tf_srdx_deg_summary.csv",
+      "bytes": 167
+    },
+    {
+      "file": "tf_target_counts.csv",
+      "bytes": 67
+    },
+    {
+      "file": "wgcna_edges.tsv",
+      "bytes": 9052288
+    },
+    {
+      "file": "wgcna_gene_modules.csv",
+      "bytes": 117320
+    },
+    {
+      "file": "wgcna_module_trait_correlation.csv",
+      "bytes": 1633
+    },
+    {
+      "file": "wgcna_nodes.tsv",
+      "bytes": 17598
+    },
+    {
+      "file": "wgcna_stage_pseudobulk_input.csv",
+      "bytes": 327283
+    }
+  ],
+  "author_cell_validation_outputs": [
+    {
+      "file": "cell_number.pdf",
+      "bytes": 4693
+    },
+    {
+      "file": "ElbowPlot.pdf",
+      "bytes": 5466
+    },
+    {
+      "file": "hclust_integrated.pdf",
+      "bytes": 4190
+    },
+    {
+      "file": "markergeneheatmap.pdf",
+      "bytes": 16055
+    },
+    {
+      "file": "markers_0.5.spatial.txt",
+      "bytes": 2
+    },
+    {
+      "file": "markers_0.5.txt",
+      "bytes": 5948
+    },
+    {
+      "file": "QCVlnplot.pdf",
+      "bytes": 237251
+    },
+    {
+      "file": "umap.pdf",
+      "bytes": 113012
+    },
+    {
+      "file": "VariableFeatures.pdf",
+      "bytes": 420171
+    }
+  ],
+  "unresolved_analyses": [
+    "RNA velocity: spliced/unspliced layers and BAM are not distributed.",
+    "Monocle 3 pseudotime: author Medicago_part_nodule.RDS is not distributed.",
+    "RCTD: matched single-cell reference matrices are not distributed.",
+    "Exact Giotto 1.0.4 object/environment is unavailable; published modules are replotted.",
+    "The original WGCNA expression matrix is unavailable; a stage-level public-data reconstruction is provided.",
+    "All wet-lab CRISPR, RNAi, GUS, NBT, ARA, EMSA, qRT-PCR and dual-luciferase panels remain experimental."
+  ]
+}

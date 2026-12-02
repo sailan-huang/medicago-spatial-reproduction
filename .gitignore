@@ -1,5 +1,9 @@
 .venv/
 node_modules/
+author_pipeline/Rlib/
+author_pipeline/work/
+author_pipeline/original_cell_cluster/
+external/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
@@ -10,8 +14,12 @@ __pycache__/
 # Public data and third-party annotation are downloaded locally and not redistributed.
 data/raw/*
 data/external/*
+data/full_nodule/*
+data/root_tip/*
 !data/raw/.gitkeep
 !data/external/.gitkeep
+!data/full_nodule/.gitkeep
+!data/root_tip/.gitkeep
 
 # Locally stored source paper; not redistributed through the public repository.
 docs/Shao_et_al_2026_Cell_Medicago_nodule_spatial_transcriptomics.pdf

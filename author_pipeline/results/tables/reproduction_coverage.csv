@@ -1,0 +1,26 @@
+﻿paper_item,paper_panel,analysis_type,reproduced_output,reproduction_level,notes
+Figure 1A,Stereo-seq experimental workflow,wet-lab / schematic,,not possible,No computational surrogate is claimed.
+Figure 1B,Host and rhizobial spatial co-detection,spatial transcriptomics,A6_rhizobia_spatial_main.pdf; A7_rhizobia_spatial_all_samples.pdf,partial,Reconstructed from public 60-bp bins; the separate bin-10 highly infected layer is not distributed.
+Figure 1C,Cell-type marker heatmap,transcriptomics,B2_marker_dotplot.pdf; B3_marker_heatmap.pdf,reproduced,Uses Table S1-5 markers and public normalized expression.
+Figure 1D,Integrated UMAP and spatial cell types,transcriptomics,A1_global_umap_by_tissue.pdf; A3_global_umap_clusters.pdf; A8_spatial_tissue_all_samples.pdf,partial,Author tissue labels are retained and visualized; de novo clustering uses Seurat 6/Harmony 2 rather than Seurat 3.2.1.
+Figure 2A,RNA velocity and Monocle 3 pseudotime,trajectory,,not possible,"Processed h5ad lacks spliced/unspliced layers, BAM, and the author Medicago_part_nodule.RDS."
+Figure 2B,Stage composition and Sankey transitions,transcriptomics,A4_stage_composition.pdf; B4_stage_alluvial.pdf,reproduced,Computed from author-annotated public bins across P1-P5.
+Figure 2C,Cell-differentiation GO enrichment,supplementary analysis,C5_developmental_GO.pdf,published-data replot,Plotted from Table S2-2; not re-run through the original enrichment environment.
+Figure 2D,Zone-specific genes and spatial programs,transcriptomics,B2_marker_dotplot.pdf; B3_marker_heatmap.pdf; B7_candidate_tf_spatial.pdf; E4_tf_target_spatial_programs.pdf,partial,Marker and candidate programs are reproduced; the full original DEG table is not distributed.
+Figure 3A,Meristem temporal Mfuzz programs,transcriptomics,B1_mfuzz_meristem.pdf; B1b_meristem_heatmap.pdf,reproduced,"Uses the exact 652-gene Table S2-3 list, 18 author Mfuzz clusters, and P1-P5 pseudobulk reconstructed from public bins."
+Figure 3B-3C,MtDOF53 and MtERF82 spatial expression,spatial transcriptomics,B7_candidate_tf_spatial.pdf,reproduced,Candidate IDs taken from Table S2-3; one public section per stage.
+Figure 3D-3K,"Transgenic, histology and CRISPR phenotypes",wet-lab,,not possible,"Requires plant transformation, microscopy, nodule phenotyping and CRISPR lines."
+Figure 4A-4B,Cross-kingdom spatial co-expression and GO,published Giotto analysis,C1_coexpression_module_sizes.pdf; C2_coexpression_GO.pdf,published-data replot,Module sizes and GO are replotted from Table S2-4/S2-5; the Giotto 1.0.4 object is unavailable.
+Figure 4C,Symbiosis conceptual model,schematic,,not possible,Interpretive illustration rather than a computed result.
+Figure 4D,NBT ROS staining,wet-lab,,not possible,Requires stained nodule tissue and microscopy.
+Figure 4E,Rhizobial temporal GO,transcriptomics,,partial,Rhizobial temporal programs were reconstructed (B6); the exact original enrichment table is not separately distributed.
+Figure 4F,psodB1::GUS oxidative-stress reporter,wet-lab,,not possible,"Requires bacterial reporter strain, plant inoculation and histochemical imaging."
+Figure 4G,Host temporal GO,supplementary analysis,C5_developmental_GO.pdf,published-data replot,Plotted from public supplementary Table S2-7.
+Figure 4H,WGCNA network and module traits,network analysis,D3_wgcna_network_heatmap.pdf; D4_wgcna_module_trait.pdf,partial,"Stage-level network reconstructed from the 3,000 most stage-variable public genes; original expression matrix unavailable."
+Figure 5A,Promoter-GUS and spatial TF expression,mixed,E4_tf_target_spatial_programs.pdf,partial,GUS is wet-lab; target spatial programs are reproduced from Table S4-6.
+Figure 5B-5H,Transgenic/knockout nodule phenotypes,wet-lab,,not possible,"Requires hairy-root transformation, GUS, nodule counting and acetylene reduction assays."
+Figure 6A-6D,ROS reporter and NBT phenotypes,wet-lab,,not possible,Requires mutant lines and quantitative imaging.
+Figure 6E-6J,"EMSA, dual luciferase and qRT-PCR",wet-lab,,not possible,"Requires protein-DNA binding, reporter constructs and plant material."
+Figure S1G,Rhizobial Mfuzz temporal programs,transcriptomics,B6_rhizobial_mfuzz.pdf,reproduced,Six-cluster Mfuzz reconstruction from all detected public rhizobial genes.
+Figure S2,Root versus nodule comparison,transcriptomics,D1_root_tip_spatial.pdf; D2_root_vs_nodule_umap.pdf,partial,Root-tip atlas and shared-gene comparison reproduced; pseudotime is unavailable.
+Figures S7/S4,"TF targets, SRDX DEGs and spatial targets",supplementary analysis,E1_tf_target_counts.pdf; E2_tf_srdx_deg.pdf; E3_target_go.pdf; E4_tf_target_spatial_programs.pdf,published-data replot,Recomputed summaries from the distributed Table S4; wet-lab validation is excluded.

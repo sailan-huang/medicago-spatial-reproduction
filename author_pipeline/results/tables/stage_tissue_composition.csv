@@ -1,0 +1,38 @@
+"phase","author_organ","n_bins","fraction"
+"P1","Cortex_1",241,0.252885624344176
+"P1","Cortex_2",432,0.453305351521511
+"P1","Vascular bundle",188,0.197271773347324
+"P1","Meristematic zone",92,0.0965372507869885
+"P2","Cortex_1",102,0.0829268292682927
+"P2","Cortex_2",376,0.305691056910569
+"P2","Vascular bundle",283,0.230081300813008
+"P2","Meristematic zone",104,0.0845528455284553
+"P2","Proximal infection zone",62,0.0504065040650407
+"P2","Distal infection zone",166,0.134959349593496
+"P2","Interzone",38,0.0308943089430894
+"P2","Nitrogen fixation zone",99,0.0804878048780488
+"P3","Cortex_1",519,0.11988911988912
+"P3","Cortex_2",1187,0.274197274197274
+"P3","Vascular bundle",1046,0.241626241626242
+"P3","Meristematic zone",145,0.0334950334950335
+"P3","Proximal infection zone",240,0.0554400554400554
+"P3","Distal infection zone",657,0.151767151767152
+"P3","Interzone",217,0.0501270501270501
+"P3","Nitrogen fixation zone",318,0.0734580734580735
+"P4","Cortex_1",1382,0.136171051335107
+"P4","Cortex_2",2621,0.258252044536408
+"P4","Vascular bundle",2704,0.266430190166519
+"P4","Meristematic zone",581,0.0572470194107794
+"P4","Proximal infection zone",519,0.0511380431569613
+"P4","Distal infection zone",774,0.0762636712976648
+"P4","Interzone",849,0.0836535619272835
+"P4","Nitrogen fixation zone",719,0.0708444181692778
+"P5","Cortex_1",121,0.0286594031264803
+"P5","Cortex_2",1202,0.284699194694458
+"P5","Vascular bundle",686,0.162482235907153
+"P5","Meristematic zone",162,0.0383704405495026
+"P5","Proximal infection zone",164,0.0388441496920891
+"P5","Distal infection zone",315,0.0746091899573662
+"P5","Interzone",412,0.0975840833728091
+"P5","Nitrogen fixation zone",964,0.22832780672667
+"P5","Senescence zone",196,0.0464234959734723
