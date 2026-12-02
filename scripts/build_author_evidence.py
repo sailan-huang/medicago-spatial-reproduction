@@ -148,7 +148,7 @@ def main() -> None:
         },
         "data": {
             "public_nodule_files": 20,
-            "public_nodule_bins": int(len(metadata)),
+            "public_nodule_bins": len(metadata),
             "shared_nodule_genes": 40160,
             "table_s1_cells": 20841,
             "public_bins_minus_table_s1": int(len(metadata) - 20841),
@@ -158,7 +158,7 @@ def main() -> None:
         },
         "integration": {
             "method": "Seurat 6.0.1 + Harmony 2.0.5, 2,000 HVGs, 30 PCs, resolution 0.5",
-            "cells": int(len(metadata)),
+            "cells": len(metadata),
             "clusters": int(metadata["seurat_clusters"].nunique()),
             "author_tissue_labels": int(metadata["author_organ"].nunique()),
             "ari_vs_author_tissue": round(float(ari), 6),
@@ -166,7 +166,7 @@ def main() -> None:
         },
         "coverage": {
             "levels": level_counts,
-            "rows": int(len(coverage)),
+            "rows": len(coverage),
         },
         "figures": figure_inventory,
         "tables": table_inventory,
