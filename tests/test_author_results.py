@@ -6,7 +6,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "author_pipeline" / "results" / "tables"
-FIGURES = ROOT / "author_pipeline" / "results" / "figures"
+FIGURES = ROOT / "results" / "figures" / "full_reproduction"
 
 
 def test_author_pipeline_tables_are_complete() -> None:
@@ -14,7 +14,7 @@ def test_author_pipeline_tables_are_complete() -> None:
     assert len(metadata) == 20_883
     assert metadata["sample"].nunique() == 20
     assert metadata["author_organ"].nunique() == 9
-    assert metadata["seurat_clusters"].nunique() == 19
+    assert metadata["seurat_clusters"].nunique() == 10
 
 
 def test_mfuzz_inputs_match_paper_design() -> None:

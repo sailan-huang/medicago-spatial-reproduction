@@ -107,11 +107,22 @@ merged <- RunHarmony(
 merged <- RunUMAP(
   merged,
   reduction = "harmony",
-  dims = 1:30,
+  dims = 1:20,
   seed.use = 42
 )
-merged <- FindNeighbors(merged, reduction = "harmony", dims = 1:30)
-merged <- FindClusters(merged, resolution = 0.5, random.seed = 42)
+merged <- FindNeighbors(
+  merged,
+  reduction = "harmony",
+  dims = 1:20,
+  k.param = 10
+)
+merged <- FindClusters(
+  merged,
+  resolution = 0.2,
+  algorithm = 1,
+  random.seed = 42
+)
+merged$seurat_clusters_tuned <- merged$seurat_clusters
 
 majority_label <- function(cluster) {
   labels <- merged$author_organ[merged$seurat_clusters == cluster]

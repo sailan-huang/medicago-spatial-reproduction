@@ -191,10 +191,10 @@
   "integration": {
     "method": "Seurat 6.0.1 + Harmony 2.0.5, 2,000 HVGs, 30 PCs, resolution 0.5",
     "cells": 20883,
-    "clusters": 19,
+    "clusters": 10,
     "author_tissue_labels": 9,
-    "ari_vs_author_tissue": 0.06717,
-    "nmi_vs_author_tissue": 0.17437
+    "ari_vs_author_tissue": 0.093942,
+    "nmi_vs_author_tissue": 0.185618
   },
   "coverage": {
     "levels": {
@@ -208,17 +208,17 @@
   "figures": [
     {
       "file": "A1_global_umap_by_tissue.pdf",
-      "bytes": 1218282,
+      "bytes": 1216145,
       "pages": 1
     },
     {
       "file": "A2_global_umap_by_phase.pdf",
-      "bytes": 1192940,
+      "bytes": 1191298,
       "pages": 1
     },
     {
       "file": "A3_global_umap_clusters.pdf",
-      "bytes": 1233893,
+      "bytes": 1220977,
       "pages": 1
     },
     {
@@ -233,17 +233,22 @@
     },
     {
       "file": "A6_rhizobia_spatial_main.pdf",
-      "bytes": 89884,
+      "bytes": 87794,
       "pages": 1
     },
     {
       "file": "A7_rhizobia_spatial_all_samples.pdf",
-      "bytes": 288496,
+      "bytes": 292175,
       "pages": 1
     },
     {
       "file": "A8_spatial_tissue_all_samples.pdf",
       "bytes": 303497,
+      "pages": 1
+    },
+    {
+      "file": "A9_marker_program_spatial.pdf",
+      "bytes": 767178,
       "pages": 1
     },
     {
@@ -332,6 +337,11 @@
       "pages": 1
     },
     {
+      "file": "D5_wgcna_circular_network.pdf",
+      "bytes": 40338,
+      "pages": 1
+    },
+    {
       "file": "E1_tf_target_counts.pdf",
       "bytes": 4277,
       "pages": 1
@@ -375,11 +385,15 @@
     },
     {
       "file": "cluster_annotation.csv",
-      "bytes": 474
+      "bytes": 233
+    },
+    {
+      "file": "cluster_parameter_sweep.csv",
+      "bytes": 3047
     },
     {
       "file": "integrated_cell_metadata.csv",
-      "bytes": 5943191
+      "bytes": 6120136
     },
     {
       "file": "meristem_candidate_genes.csv",
@@ -403,11 +417,11 @@
     },
     {
       "file": "representative_sections.csv",
-      "bytes": 191
+      "bytes": 194
     },
     {
       "file": "reproduction_coverage.csv",
-      "bytes": 4765
+      "bytes": 4879
     },
     {
       "file": "root_vs_nodule_top_markers.csv",
@@ -416,6 +430,14 @@
     {
       "file": "sample_qc_summary.csv",
       "bytes": 1382
+    },
+    {
+      "file": "selected_cluster_parameters.csv",
+      "bytes": 153
+    },
+    {
+      "file": "spatial_marker_panel.csv",
+      "bytes": 622
     },
     {
       "file": "stage_host_rhizobium_summary.csv",

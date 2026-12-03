@@ -21,7 +21,7 @@ set.seed(42)
 project_root <- getwd()
 input_root <- file.path(project_root, "author_pipeline", "work", "r_inputs")
 output_root <- file.path(project_root, "author_pipeline", "work", "r_outputs")
-figure_root <- file.path(project_root, "author_pipeline", "results", "figures")
+figure_root <- file.path(project_root, "results", "figures", "full_reproduction")
 table_root <- file.path(project_root, "author_pipeline", "results", "tables")
 
 dir.create(output_root, recursive = TRUE, showWarnings = FALSE)

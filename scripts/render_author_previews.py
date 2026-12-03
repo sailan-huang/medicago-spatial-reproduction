@@ -6,7 +6,7 @@ from pathlib import Path
 import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-FIGURE_DIR = ROOT / "author_pipeline" / "results" / "figures"
+FIGURE_DIR = ROOT / "results" / "figures" / "full_reproduction"
 OUTPUT_DIR = ROOT / "build" / "author_docx_assets"
 
 

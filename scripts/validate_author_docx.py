@@ -7,12 +7,12 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCX = ROOT / "docs" / "author_reproduction_report.docx"
+DOCX = ROOT / "docs" / "author_reproduction_report_final.docx"
 WORD_NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
 }
-EXPECTED_IMAGES = 12
+EXPECTED_IMAGES = 14
 
 
 def validate_docx() -> None:

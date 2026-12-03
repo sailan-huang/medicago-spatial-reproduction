@@ -24,7 +24,11 @@ meta$both_kingdoms <- meta$plant_genes_detected > 0 & meta$rhizobia_genes_detect
 meta$infection_class <- ifelse(
   meta$rhizobia_only,
   "Rhizobia only",
-  ifelse(meta$both_kingdoms, "Host + rhizobia", "Host only / uninfected")
+  ifelse(
+    meta$both_kingdoms & meta$rhizobia_genes_detected >= 5,
+    "Host + rhizobia (>=5 rhizobial genes)",
+    "Host only / low rhizobial signal"
+  )
 )
 merged$plant_genes_detected <- meta$plant_genes_detected
 merged$rhizobia_genes_detected <- meta$rhizobia_genes_detected
@@ -162,8 +166,8 @@ save_pdf(p_qc, file.path(figure_root, "A5_sample_qc.pdf"), 6.5, 4.8)
 
 # One representative section per stage for the main spatial figure.
 representatives <- c(
-  P1 = "SS200000170BR_E5_MXP1_4",
-  P2 = "SS200000127BL_B2_MX_P2_4",
+  P1 = "FP200000598BR_D4_MX_P1_1",
+  P2 = "P2_SS200000127BL_B2_1_MXP2",
   P3 = "FP200000569BR_C5_bottom4_MXP3",
   P4 = "FP200000569BR_C3_bottom1_P4",
   P5 = "FP200000343BR_E3_P5_P5"
@@ -179,8 +183,8 @@ p_spatial_main <- ggplot(
   geom_point(size = 0.75, shape = 15) +
   scale_color_manual(
     values = c(
-      "Host only / uninfected" = "#D9D9D9",
-      "Host + rhizobia" = "#C53434",
+      "Host only / low rhizobial signal" = "#D9D9D9",
+      "Host + rhizobia (>=5 rhizobial genes)" = "#C53434",
       "Rhizobia only" = "#E2C400"
     )
   ) +
@@ -205,8 +209,8 @@ p_spatial_all <- ggplot(
   geom_point(size = 0.45, shape = 15) +
   scale_color_manual(
     values = c(
-      "Host only / uninfected" = "#D9D9D9",
-      "Host + rhizobia" = "#C53434",
+      "Host only / low rhizobial signal" = "#D9D9D9",
+      "Host + rhizobia (>=5 rhizobial genes)" = "#C53434",
       "Rhizobia only" = "#E2C400"
     )
   ) +

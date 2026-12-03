@@ -88,6 +88,7 @@ if (-not $SkipOriginalCell) {
 
 $scripts = @(
     "01_build_seurat.R",
+    "10_tune_clusters.R",
     "02_core_figures.R",
     "03_mfuzz.R",
     "04_markers.R",
@@ -108,8 +109,9 @@ foreach ($script in $scripts) {
 
 Set-Location $sourceRoot
 $resultSource = Join-Path $runRoot "author_pipeline\results"
-New-Item -ItemType Directory -Force -Path "author_pipeline\results\figures", "author_pipeline\results\tables" | Out-Null
-Copy-Item -Path (Join-Path $resultSource "figures\*.pdf") -Destination "author_pipeline\results\figures" -Force
+$figureSource = Join-Path $runRoot "results\figures\full_reproduction"
+New-Item -ItemType Directory -Force -Path "results\figures\full_reproduction", "author_pipeline\results\tables" | Out-Null
+Copy-Item -Path (Join-Path $figureSource "*.pdf") -Destination "results\figures\full_reproduction" -Force
 Copy-Item -Path (Join-Path $resultSource "tables\*") -Destination "author_pipeline\results\tables" -Force
 
 $validationSource = Join-Path $runRoot "author_pipeline\original_cell_cluster\gem_2_rds.output"
