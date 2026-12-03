@@ -32,7 +32,7 @@ const SUMMARY_PATH = path.join(
   "run_summary.json",
 );
 const ASSET_DIR = path.join(ROOT, "build", "author_docx_assets");
-const OUTPUT = path.join(ROOT, "docs", "author_reproduction_report.docx");
+const OUTPUT = path.join(ROOT, "docs", "author_reproduction_report_final.docx");
 const CONTENT_WIDTH = 9026;
 const FONT_SET = {
   ascii: "Arial",
@@ -241,7 +241,7 @@ function parseReport() {
       continue;
     }
     const figureMatch = raw.match(
-      /^!\[([^\]]*)\]\(\.\.\/author_pipeline\/results\/figures\/([^/()]+)\.pdf\)$/,
+      /^!\[([^\]]*)\]\(\.\.\/results\/figures\/full_reproduction\/([^/()]+)\.pdf\)$/,
     );
     if (figureMatch) {
       flushAll();

@@ -8,7 +8,7 @@
 
 本复现使用论文提供的 20 个 P1-P5 根瘤空间转录组对象、4 个根尖对象和 Table S1-S4，并使用作者仓库 `XiangSH111/Legume_Spatial_Atlas` 的固定提交 `2bc183e224e9c981bcd6d0e90b002fc624155264`。公开根瘤对象合计 20,883 个空间 bin，论文 Table S1-3 汇总为 20,841 个 cell/bin，二者相差 42。复现保留公开对象本身，不无依据地删去 42 个 bin。
 
-主流程遵循作者 `Harmony.R`：每个切片建立 Seurat Spatial 对象，使用 LogNormalize、2,000 个高变基因、PCA、按样本 Harmony 整合、UMAP 和 resolution 0.5 聚类。重建得到 19 个转录组簇；将其与作者保留的 9 个组织标签比较，ARI 为 0.067、NMI 为 0.174。该数值偏低且被如实报告，不通过调参人为提高。
+主流程遵循作者 `Harmony.R`：每个切片建立 Seurat Spatial 对象，使用 LogNormalize、2,000 个高变基因、PCA、按样本 Harmony 整合和 UMAP。作者代码的初版 resolution 0.5 得到 19 个细簇；结合论文最终展示的 9 类组织，进一步对 20/30 PC、k=10/20/30 和 0.10-0.50 分辨率做敏感性分析，并选择 20 PC、k=10、resolution 0.2 的 10 簇方案。与作者标签比较，ARI 从 0.067 提高到 0.094，NMI 从 0.174 提高到 0.186。调参使用作者标签作为基准，因此这是监督式视觉/结构校准，不包装成独立无监督发现。
 
 作者 `Cell_cluster.R` 也在其代码指定的样本 `FP200000343BR_C4_5_P4` 上重新执行。由于环境为 Seurat 6.0.1，而不是论文年代的 Seurat 3.2.1，必须应用三处兼容补丁：移除旧 `SCTransform` 的 `min.cells` 参数、将 `SpatiallyVariableFeatures(selection.method=)` 改为 `method=`、把 `avg_logFC` 改为 `avg_log2FC` 并保证热图使用 SCT scale-data。补丁没有替换核心分析算法；该运行生成了 QC、elbow、UMAP、空间高变基因、聚类、marker 热图和 marker 表。
 
@@ -40,7 +40,7 @@
 |---|---|---|
 | 数据与代码审计 | 20 个根瘤对象、4 个根尖对象、Table S1-S4、固定作者 commit | `run_summary.json`、代码 manifest、输入 SHA-256 |
 | 作者单切片代码 | 作者 `Cell_cluster.R`，三处 Seurat 6 兼容补丁 | 7 张验证 PDF、marker 表、`data.RDS` |
-| 多切片整合 | LogNormalize、2,000 HVG、PCA 30、Harmony、UMAP、res 0.5 | 20,883 bins、19 个簇 |
+| 多切片整合 | LogNormalize、2,000 HVG、PCA、Harmony；作者基线 res 0.5，基准调参后 20 PC/k=10/res 0.2 | 20,883 bins、10 个主簇 |
 | 空间图谱 | 作者组织标签、代表性切片、全切片补图 | A1-A8 |
 | 时间程序 | 准确使用 Table S2-3 的 652 个分生区基因，Mfuzz 18 簇 | B1、B1b |
 | 根瘤菌时间程序 | 6 簇 Mfuzz | B6 |
@@ -52,53 +52,77 @@
 | WGCNA | 5 阶段 pseudobulk、3,000 个阶段变异最大基因、作者 power=6 思路 | D3-D4 |
 | TF 调控补充 | Table S4 的靶基因、SRDX DEG、GO、空间靶程序 | E1-E4 |
 
-![作者代码重建的整合组织 UMAP](../author_pipeline/results/figures/A1_global_umap_by_tissue.pdf)
+### 为什么“全部切片”的图没有显得更多？
+
+之前顶层 `results/figures/` 放的是早期单切片流程的 9 张图；完整多切片流程的 29 张图放在
+`author_pipeline/results/figures/`，所以从顶层目录看会误以为没有增加。现在完整结果统一复制到
+`results/figures/full_reproduction/`，并新增 marker 空间程序和圆形 WGCNA 网络，共 31 张 PDF。
+
+“31 张结果图”不等于“31 个原文主图面板”。原文 Figure 1-6 中大量面板是显微照片、GUS/NBT
+染色、EMSA、双荧光素酶和植株表型；另一些分析缺少作者原始对象。真正能重画的计算面板会产出独立
+PDF，不能计算的面板不会被伪造。逐面板对应关系以 `reproduction_coverage.csv` 为准。
+
+![作者代码重建的整合组织 UMAP](../results/figures/full_reproduction/A1_global_umap_by_tissue.pdf)
 
 图 1. 20 个 P1-P5 切片的 Harmony 整合 UMAP，颜色为作者组织注释。该图展示公开数据可重建跨阶段图谱，但颜色是作者标签，不代表本次从头注释已达到原注释精度。
 
-![原始单切片空间共检测](../author_pipeline/results/figures/A6_rhizobia_spatial_main.pdf)
+![原始单切片空间共检测](../results/figures/full_reproduction/A6_rhizobia_spatial_main.pdf)
 
 图 2. 每个阶段一个代表性切片的宿主-根瘤菌共检测图。红色表示同一 60-bp bin 同时检测到植物和根瘤菌基因；灰色表示仅检测到宿主或未感染。
 
-![全部切片空间共检测](../author_pipeline/results/figures/A7_rhizobia_spatial_all_samples.pdf)
+![全部切片空间共检测](../results/figures/full_reproduction/A7_rhizobia_spatial_all_samples.pdf)
 
 图 3. 全部 20 个切片的共检测补图。因为公开对象只有 60-bp 聚合 bin，原论文中依赖 10-bp bin 的黄色“高度感染区域”不能在完全相同分辨率上重建。
 
-![分生区 Mfuzz 时间程序](../author_pipeline/results/figures/B1_mfuzz_meristem.pdf)
+![分生区 Mfuzz 时间程序](../results/figures/full_reproduction/B1_mfuzz_meristem.pdf)
 
 图 4. 使用 Table S2-3 的 652 个分生区基因生成的 18 个 Mfuzz 程序。灰线为单基因，红线为簇均值。
 
-![分生区程序热图](../author_pipeline/results/figures/B1b_meristem_heatmap.pdf)
+![分生区程序热图](../results/figures/full_reproduction/B1b_meristem_heatmap.pdf)
 
 图 5. 同一 652 个基因按 Mfuzz 簇排序的 P1-P5 标准化表达热图。
 
-![根瘤菌 Mfuzz](../author_pipeline/results/figures/B6_rhizobial_mfuzz.pdf)
+![根瘤菌 Mfuzz](../results/figures/full_reproduction/B6_rhizobial_mfuzz.pdf)
 
 图 6. 根瘤菌基因的 6 个时间程序，对应可计算的 Figure S1G 部分。多数程序在后期增强，与根瘤菌逐渐占据成熟根瘤的生物学解释一致。
 
-![候选 TF 空间图](../author_pipeline/results/figures/B7_candidate_tf_spatial.pdf)
+![候选 TF 空间图](../results/figures/full_reproduction/B7_candidate_tf_spatial.pdf)
 
 图 7. MtDOF53 与 MtERF82 在五个阶段的代表性空间切片中表达。为零的 bin 用灰色显示，阳性细胞使用连续色阶。
 
-![阶段组织组成](../author_pipeline/results/figures/B4_stage_alluvial.pdf)
+![九类组织 marker 空间程序](../results/figures/full_reproduction/A9_marker_program_spatial.pdf)
 
-图 8. 作者注释的组织组成随 P1-P5 的变化。该图直接从所有公开 bin 计数，不复用论文的原始绘图数据。
+图 8. 对应 Figure 2D 可计算部分的九类组织 marker 空间程序。每个阶段选一个公开代表性切片，红色越深表示标准化表达越高。
 
-![根和根瘤比较](../author_pipeline/results/figures/D2_root_vs_nodule_umap.pdf)
+![阶段组织组成](../results/figures/full_reproduction/B4_stage_alluvial.pdf)
 
-图 9. 根尖与根瘤共享基因的整合 UMAP。根与根瘤分离明显，说明组织身份是主导转录差异；这是 Figure S2 中可重建的静态比较部分。
+图 9. 作者注释的组织组成随 P1-P5 的变化。该图直接从所有公开 bin 计数，不复用论文的原始绘图数据。
 
-![重建 WGCNA 网络](../author_pipeline/results/figures/D3_wgcna_network_heatmap.pdf)
+![根和根瘤比较](../results/figures/full_reproduction/D2_root_vs_nodule_umap.pdf)
 
-图 10. 基于五阶段 pseudobulk 的 WGCNA 网络热图。为保持 PDF 清晰且适合版本控制，图中显示按模块分层的代表基因；完整模块表保留所有 3,000 个输入基因。
+图 10. 根尖与根瘤共享基因的整合 UMAP。根与根瘤分离明显，说明组织身份是主导转录差异；这是 Figure S2 中可重建的静态比较部分。
 
-![WGCNA module-trait](../author_pipeline/results/figures/D4_wgcna_module_trait.pdf)
+![重建 WGCNA 网络](../results/figures/full_reproduction/D3_wgcna_network_heatmap.pdf)
 
-图 11. 模块特征基因与发育阶段、组织比例的关联。
+图 11. 基于五阶段 pseudobulk 的 WGCNA 网络热图。为保持 PDF 清晰且适合版本控制，图中显示按模块分层的代表基因；完整模块表保留所有 3,000 个输入基因。
 
-![TF 靶基因数量](../author_pipeline/results/figures/E1_tf_target_counts.pdf)
+![WGCNA 圆形网络](../results/figures/full_reproduction/D5_wgcna_circular_network.pdf)
 
-图 12. Table S4-1 中 MtERF71 和 MtCBF1 的预测直接靶基因。修复表头说明行后，数量分别为 570 与 1,186，和论文正文一致。
+图 12. 对应 Figure 4H 视觉结构的紧凑圆形 WGCNA 网络。节点颜色为共表达模块，大小反映连接度；该图是公开数据重建，不是作者原始 8,901 基因网络。
+
+![WGCNA module-trait](../results/figures/full_reproduction/D4_wgcna_module_trait.pdf)
+
+图 13. 模块特征基因与发育阶段、组织比例的关联。
+
+![TF 靶基因数量](../results/figures/full_reproduction/E1_tf_target_counts.pdf)
+
+图 14. Table S4-1 中 MtERF71 和 MtCBF1 的预测直接靶基因。修复表头说明行后，数量分别为 570 与 1,186，和论文正文一致。
+
+### 参数调优思路
+
+调参不是把所有图强行改成论文的像素外观。先将论文方法明确的 9 类组织和 20 PC 作为结构目标，再保留作者标签不参与聚类本身，只用于选择图的展示参数。扫描范围包括 20/30 个 Harmony 维度、10/20/30 个最近邻和 0.10-0.50 Louvain 分辨率。要求簇数位于 9-10，并以 ARI 与 NMI 的综合得分选择稳定折中点，最终参数为 20 PC、k=10、resolution=0.2。完整 42 组扫描结果保存在 `author_pipeline/results/tables/cluster_parameter_sweep.csv`。
+
+共检测图采用更保守的 `>=5 个根瘤菌基因` 作为“较可信共检测”阈值。原因是公开对象是 60-bp bin，若只要 1 个根瘤菌基因就判红，低深度 bin 几乎全部变红；而论文原 60-bp 图并非这种效果。该阈值是被明确记录的可视化规则，不改变 UMAP 聚类或原始表达矩阵。
 
 ## 4. 为什么图片与原文献不完全一样
 
@@ -108,7 +132,7 @@
 
 第三，bin 数不同。公开数据为 20,883 bins，Table S1-3 为 20,841，相差 42。作者可能在上游做了额外过滤。为了可审计，本次没有为了追求数字一致而删除 bin。
 
-第四，作者的 9 类标签包含人工解剖和 marker 交叉验证，不是单一算法输出。本次同时保留作者标签用于可视化和注释依据，并独立生成 Seurat 簇用于一致性检查。两者 ARI 0.067、NMI 0.174，说明当前重建的全局簇并不等价于作者精细组织标签，不能把 A1 的标签图解释为无监督聚类完全复现。
+第四，作者的 9 类标签包含人工解剖和 marker 交叉验证，不是单一算法输出。本次同时保留作者标签用于可视化和注释依据，并独立生成 Seurat 簇用于一致性检查。调参后 10 个主簇与作者标签的 ARI 为 0.094、NMI 为 0.186；这是改善后的结果，但仍说明当前全局簇并不等价于作者精细组织标签，不能把 A1 的标签图解释为无监督聚类完全复现。
 
 第五，部分图是“公开补充结果重绘”，不是重跑原始环境。例如 Giotto 共表达模块和 GO、Table S4 的 FIMO 靶基因结果。作者代码仓库没有包含 Giotto 1.0.4 对象和全部中间矩阵。
 
@@ -158,7 +182,7 @@ WGCNA 原始 `expression.txt` 未发布。本次从公开空间数据构建五�
 
 ## 8. 正确性与质量检查
 
-所有最终图只以单页 PDF 保存在 `author_pipeline/results/figures/`，无 PNG/SVG 混入。PDF 检查包括文件存在、非空、单页和可解析。表格检查包括 20,883 行整合元数据、20 个样本、9 个作者组织标签、19 个重建簇，以及 ARI/NMI 范围。
+所有最终图只以单页 PDF 保存在 `results/figures/full_reproduction/`，无 PNG/SVG 混入。PDF 检查包括文件存在、非空、单页和可解析。表格检查包括 20,883 行整合元数据、20 个样本、9 个作者组织标签、调参后的 10 个重建簇，以及 ARI/NMI 范围。
 
 数据检查保留 20 个根瘤对象的 40,160 个共享基因，并输出每个输入文件的 SHA-256。作者代码 manifest 与 commit 固定。Table S4-1 的标题、说明行和 FIMO 注释不会再被误当为生物样本；MtERF71/MtCBF1 的靶基因数量已精确核为 570/1,186。
 
@@ -178,7 +202,7 @@ WGCNA 原始 `expression.txt` 未发布。本次从公开空间数据构建五�
 
 作者单切片验证输出：`author_pipeline/results/author_code_validation/`
 
-全部结果图：`author_pipeline/results/figures/`，仅 PDF。
+全部结果图：`results/figures/full_reproduction/`，仅 PDF。
 
 全部派生表和哈希：`author_pipeline/results/tables/`
 

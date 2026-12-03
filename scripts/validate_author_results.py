@@ -8,7 +8,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "author_pipeline" / "results"
-FIGURES = RESULTS / "figures"
+FIGURES = ROOT / "results" / "figures" / "full_reproduction"
 TABLES = RESULTS / "tables"
 VALIDATION = RESULTS / "author_code_validation"
 
@@ -21,6 +21,7 @@ EXPECTED_FIGURES = {
     "A6_rhizobia_spatial_main.pdf",
     "A7_rhizobia_spatial_all_samples.pdf",
     "A8_spatial_tissue_all_samples.pdf",
+    "A9_marker_program_spatial.pdf",
     "B1_mfuzz_meristem.pdf",
     "B1b_meristem_heatmap.pdf",
     "B2_marker_dotplot.pdf",
@@ -38,6 +39,7 @@ EXPECTED_FIGURES = {
     "D2_root_vs_nodule_umap.pdf",
     "D3_wgcna_network_heatmap.pdf",
     "D4_wgcna_module_trait.pdf",
+    "D5_wgcna_circular_network.pdf",
     "E1_tf_target_counts.pdf",
     "E2_tf_srdx_deg.pdf",
     "E3_target_go.pdf",
@@ -84,7 +86,7 @@ def validate() -> None:
     assert len(metadata) == 20_883
     assert metadata["sample"].nunique() == 20
     assert metadata["author_organ"].nunique() == 9
-    assert metadata["seurat_clusters"].nunique() == 19
+    assert metadata["seurat_clusters"].nunique() == 10
 
     summary = json.loads((TABLES / "run_summary.json").read_text(encoding="utf-8"))
     assert summary["author_code"]["commit"] == (
@@ -93,7 +95,7 @@ def validate() -> None:
     assert summary["data"]["public_nodule_bins"] == 20_883
     assert summary["data"]["table_s1_cells"] == 20_841
     assert summary["data"]["public_bins_minus_table_s1"] == 42
-    assert summary["integration"]["clusters"] == 19
+    assert summary["integration"]["clusters"] == 10
     assert 0 <= summary["integration"]["ari_vs_author_tissue"] <= 1
     assert 0 <= summary["integration"]["nmi_vs_author_tissue"] <= 1
     assert len(summary["figures"]) == len(EXPECTED_FIGURES)

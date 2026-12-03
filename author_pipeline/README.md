@@ -60,15 +60,16 @@ No core analysis choice is replaced by a different algorithm in that run.
 - TF target counts, SRDX DEG summaries, target GO and spatial target expression
   from Table S4.
 
-The final inventory contains 29 single-page PDF figures, 26 derived tables,
+The final inventory contains 31 single-page PDF figures, derived tables,
 the author `Cell_cluster.R` validation outputs, and a Chinese Word report:
 
-- `../docs/author_reproduction_report.docx`
+- `../docs/author_reproduction_report_final.docx`
 - `../docs/author_reproduction_report.md`
+- `../results/figures/full_reproduction/` (31 PDF files)
 - `results/tables/reproduction_coverage.csv`
 - `results/tables/run_summary.json`
 
-`results/figures/` contains PDF files only. Outputs from the author's
+`../results/figures/full_reproduction/` contains PDF files only. Outputs from the author's
 `Cell_cluster.R` are kept separately under `results/author_code_validation/`.
 
 ## Analyses that cannot be strictly rerun from the available processed data

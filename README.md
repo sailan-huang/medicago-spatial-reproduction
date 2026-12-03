@@ -9,7 +9,7 @@
 [论文 DOI](https://doi.org/10.1016/j.cell.2026.07.033) ·
 [公开数据](https://db.cngb.org/stomics/stamrn/download/) ·
 [作者代码](https://github.com/XiangSH111/Legume_Spatial_Atlas) ·
-[多阶段 Word 复现报告](docs/author_reproduction_report.docx) ·
+[多阶段 Word 复现报告](docs/author_reproduction_report_final.docx) ·
 [单切片旧版报告](docs/medicago_spatial_reproduction_report.docx) ·
 [质量审查记录](docs/quality_audit.md) ·
 [Markdown 源稿](docs/analysis_report.md)
@@ -20,8 +20,8 @@
 - 下载 4 个根尖对象，并完成根尖与根瘤的共享基因比较。
 - 固定作者仓库 commit `2bc183e224e9c981bcd6d0e90b002fc624155264`，记录完整 SHA-256 manifest。
 - 真实执行作者 `Cell_cluster.R`；仅应用三处 Seurat 6 API 兼容补丁并保留补丁记录。
-- 按作者 `Harmony.R` 思路完成 20 切片 Seurat Spatial/Harmony/UMAP/res 0.5 重建。
-- 输出 29 张单页 PDF 结果图，`author_pipeline/results/figures/` 中只保留 PDF。
+- 按作者 `Harmony.R` 思路完成 20 切片 Seurat Spatial/Harmony/UMAP；初版 res 0.5 后做参数敏感性校准。
+- 输出 31 张单页 PDF 结果图，`results/figures/full_reproduction/` 中只保留 PDF。
 - 复现 Table S2-3 指定的 652 个分生区基因 Mfuzz、根瘤菌六簇 Mfuzz 及候选 TF 空间图。
 - 重建阶段组织组成、marker、空间共表达重绘、GO、根尖比较、WGCNA 和 TF 靶程序。
 - 生成中文无乱码 Word 报告，并自动检查 DOCX 包结构、中文字符、图片和 A4 页面。
@@ -40,8 +40,8 @@
 | 多阶段样本 | 20 个 P1-P5 根瘤切片 + 4 个根尖切片 |
 | 公开根瘤 bin | 20,883（Table S1-3 为 20,841，差 42） |
 | 共享基因 | 40,160 |
-| 重建簇 / 作者组织标签 | 19 / 9 |
-| 一致性 | ARI 0.067、NMI 0.174（如实报告，不调参美化） |
+| 重建簇 / 作者组织标签 | 10 / 9 |
+| 一致性（校准后） | ARI 0.094、NMI 0.186；基线为 0.067 / 0.174 |
 | 作者单切片代码 | `FP200000343BR_C4_5_P4` 已跑通（三处 Seurat 6 补丁） |
 | 单切片轻量分析 | P3，`FP200000569BR_C5_bottom4_MXP3`，1,284 bins |
 | 植物 / 根瘤菌基因 | 34,349 / 5,811 |
@@ -53,7 +53,7 @@
 多阶段图片中使用的是作者组织标签；当前 Seurat/Harmony 从头簇与作者标签的 ARI、NMI
 较低，这一差异在报告中明确披露，不将标签重绘误称为无监督聚类完全复现。
 
-[查看多阶段整合 UMAP PDF](author_pipeline/results/figures/A1_global_umap_by_tissue.pdf)
+[查看多阶段整合 UMAP PDF](results/figures/full_reproduction/A1_global_umap_by_tissue.pdf)
 
 ## 快速运行
 
@@ -94,11 +94,13 @@ analysis/                 可复用分析函数
 config/analysis.yaml      参数、数据 URL 与 SHA-256
 data/                     公开数据说明；原始文件不入 Git
 notebooks/                 Notebook 源码与执行后的 .ipynb
-author_pipeline/           作者代码导向的多阶段复现及 29 张 PDF
+author_pipeline/           作者代码导向的多阶段复现、表格与脚本
+results/figures/full_reproduction/
+                          31 张全切片 PDF；顶层其余 9 张为早期单切片审计
 results/                   单切片 Python 审计结果
 scripts/                  下载、报告生成与结果验证脚本
 tests/                    输入契约和数据守恒测试
-docs/author_reproduction_report.docx
+docs/author_reproduction_report_final.docx
                           多阶段方法、论文解析、图表、覆盖矩阵与边界
 docs/medicago_spatial_reproduction_report.docx
                           单切片轻量复现报告

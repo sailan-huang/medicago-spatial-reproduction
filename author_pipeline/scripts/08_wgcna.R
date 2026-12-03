@@ -2,6 +2,7 @@ source(file.path("author_pipeline", "scripts", "common.R"))
 suppressPackageStartupMessages({
   library(WGCNA)
   library(readxl)
+  library(igraph)
 })
 allowWGCNAThreads(nThreads = 4)
 
@@ -173,6 +174,67 @@ edge_table <- exportNetworkToCytoscape(
   nodeNames = colnames(expr)[selected_indices],
   nodeAttr = module_colors[selected_indices]
 )
+
+# Figure 4H-style compact circular network view.
+network_edges <- read.delim(
+  file.path(table_root, "wgcna_edges.tsv"),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+network_nodes <- read.delim(
+  file.path(table_root, "wgcna_nodes.tsv"),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+network_edges <- head(
+  network_edges[order(network_edges$weight, decreasing = TRUE), ],
+  1800
+)
+network <- graph_from_data_frame(
+  network_edges[, c("fromNode", "toNode", "weight")],
+  directed = FALSE,
+  vertices = network_nodes
+)
+network <- delete_vertices(network, degree(network) == 0)
+if (vcount(network) > 180) {
+  keep_nodes <- names(sort(degree(network), decreasing = TRUE))[seq_len(180)]
+  network <- induced_subgraph(network, keep_nodes)
+}
+module_colors_network <- vertex_attr(network, "nodeAttr[nodesPresent, ]")
+module_colors_network[is.na(module_colors_network)] <- "grey"
+vertex_colors <- ifelse(
+  grepl("^#[0-9A-Fa-f]{6}$", module_colors_network),
+  module_colors_network,
+  module_colors_network
+)
+pdf(
+  file.path(figure_root, "D5_wgcna_circular_network.pdf"),
+  width = 10,
+  height = 10,
+  useDingbats = FALSE
+)
+par(mar = c(1, 1, 3, 1))
+plot(
+  network,
+  layout = layout_in_circle(network),
+  vertex.size = 2 + 4 * degree(network) / max(degree(network)),
+  vertex.label = NA,
+  vertex.frame.color = "white",
+  vertex.color = vertex_colors,
+  edge.color = adjustcolor("#8F9AA6", alpha.f = 0.18),
+  edge.width = 0.35 + 1.3 * edge_attr(network, "weight"),
+  main = "Reconstructed WGCNA network (top circular view)"
+)
+legend(
+  "bottomright",
+  legend = names(sort(table(module_colors_network), decreasing = TRUE))[1:6],
+  pt.bg = names(sort(table(module_colors_network), decreasing = TRUE))[1:6],
+  pch = 21,
+  pt.cex = 1.4,
+  bty = "n",
+  title = "Module"
+)
+dev.off()
 
 message("WGCNA reproduction complete")
 
