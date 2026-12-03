@@ -55,7 +55,9 @@ avg <- AverageExpression(
   layer = "data",
   verbose = FALSE
 )$Spatial
-avg <- avg[, colnames(avg) %in% levels(merged$author_organ), drop = FALSE]
+avg_names <- gsub("-", "_", sub("^g", "", colnames(avg)))
+avg <- avg[, match(levels(merged$author_organ), avg_names), drop = FALSE]
+colnames(avg) <- levels(merged$author_organ)
 scaled <- t(scale(t(as.matrix(avg))))
 scaled[is.na(scaled)] <- 0
 scaled <- pmax(pmin(scaled, 2.5), -2.5)

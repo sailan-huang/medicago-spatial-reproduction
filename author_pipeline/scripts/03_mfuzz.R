@@ -1,7 +1,6 @@
 source(file.path("author_pipeline", "scripts", "common.R"))
 suppressPackageStartupMessages({
   library(Mfuzz)
-  library(pheatmap)
   library(readxl)
 })
 

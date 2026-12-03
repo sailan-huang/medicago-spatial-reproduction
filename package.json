@@ -1,6 +1,6 @@
 {
   "name": "medicago-spatial-reproduction-report",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "DOCX report builder for the Medicago spatial transcriptomics reproduction",
   "dependencies": {

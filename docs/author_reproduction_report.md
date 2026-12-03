@@ -10,7 +10,7 @@
 
 主流程遵循作者 `Harmony.R`：每个切片建立 Seurat Spatial 对象，使用 LogNormalize、2,000 个高变基因、PCA、按样本 Harmony 整合和 UMAP。作者代码的初版 resolution 0.5 得到 19 个细簇；结合论文最终展示的 9 类组织，进一步对 20/30 PC、k=10/20/30 和 0.10-0.50 分辨率做敏感性分析，并选择 20 PC、k=10、resolution 0.2 的 10 簇方案。与作者标签比较，ARI 从 0.067 提高到 0.094，NMI 从 0.174 提高到 0.186。调参使用作者标签作为基准，因此这是监督式视觉/结构校准，不包装成独立无监督发现。
 
-作者 `Cell_cluster.R` 也在其代码指定的样本 `FP200000343BR_C4_5_P4` 上重新执行。由于环境为 Seurat 6.0.1，而不是论文年代的 Seurat 3.2.1，必须应用三处兼容补丁：移除旧 `SCTransform` 的 `min.cells` 参数、将 `SpatiallyVariableFeatures(selection.method=)` 改为 `method=`、把 `avg_logFC` 改为 `avg_log2FC` 并保证热图使用 SCT scale-data。补丁没有替换核心分析算法；该运行生成了 QC、elbow、UMAP、空间高变基因、聚类、marker 热图和 marker 表。
+作者 `Cell_cluster.R` 也在其代码指定的样本 `FP200000343BR_C4_5_P4` 上重新执行。由于环境为 Seurat 6.0.1，而不是论文年代的 Seurat 3.2.1，必须应用五处兼容补丁：移除旧 `SCTransform` 的 `min.cells` 参数；更新 `SpatiallyVariableFeatures` 的 `selection.method` 和 `slot` 参数名；把 `avg_logFC` 改为 `avg_log2FC`；以及为第二个 Spatial marker 检验恢复规范化 `data` layer 并显式选择它。最后一项修复了旧代码在新 Seurat 下返回空 marker 表的问题。补丁没有替换核心分析算法；该运行生成了 QC、elbow、UMAP、空间高变基因、聚类、marker 热图和两类 marker 表。
 
 ## 1. 文献在研究什么
 
@@ -39,7 +39,7 @@
 | 模块 | 方法 | 主要输出 |
 |---|---|---|
 | 数据与代码审计 | 20 个根瘤对象、4 个根尖对象、Table S1-S4、固定作者 commit | `run_summary.json`、代码 manifest、输入 SHA-256 |
-| 作者单切片代码 | 作者 `Cell_cluster.R`，三处 Seurat 6 兼容补丁 | 7 张验证 PDF、marker 表、`data.RDS` |
+| 作者单切片代码 | 作者 `Cell_cluster.R`，五处 Seurat 6 兼容补丁 | 7 张验证 PDF、两类 marker 表、`data.RDS` |
 | 多切片整合 | LogNormalize、2,000 HVG、PCA、Harmony；作者基线 res 0.5，基准调参后 20 PC/k=10/res 0.2 | 20,883 bins、10 个主簇 |
 | 空间图谱 | 作者组织标签、代表性切片、全切片补图 | A1-A8 |
 | 时间程序 | 准确使用 Table S2-3 的 652 个分生区基因，Mfuzz 18 簇 | B1、B1b |
@@ -54,9 +54,8 @@
 
 ### 为什么“全部切片”的图没有显得更多？
 
-之前顶层 `results/figures/` 放的是早期单切片流程的 9 张图；完整多切片流程的 29 张图放在
-`author_pipeline/results/figures/`，所以从顶层目录看会误以为没有增加。现在完整结果统一复制到
-`results/figures/full_reproduction/`，并新增 marker 空间程序和圆形 WGCNA 网络，共 31 张 PDF。
+最终项目只保留当前多切片流程，31 张 PDF 统一放在
+`results/figures/full_reproduction/`。早期单切片试验及其图片已经从交付目录和 Git 跟踪中删除。
 
 “31 张结果图”不等于“31 个原文主图面板”。原文 Figure 1-6 中大量面板是显微照片、GUS/NBT
 染色、EMSA、双荧光素酶和植株表型；另一些分析缺少作者原始对象。真正能重画的计算面板会产出独立
@@ -142,9 +141,9 @@ PDF，不能计算的面板不会被伪造。逐面板对应关系以 `reproduct
 
 是。代码来源固定为 `https://github.com/XiangSH111/Legume_Spatial_Atlas`，commit 为 `2bc183e224e9c981bcd6d0e90b002fc624155264`。仓库中的 `author_code_manifest.tsv` 记录了作者 `code/` 目录下每个文件的 SHA-256。
 
-作者 `Cell_cluster.R` 已在其指定的 `FP200000343BR_C4_5_P4` 上真实执行。执行前由脚本自动对三处 Seurat 6 API 不兼容处应用补丁，并保留原始仓库作为 `external/` 下的只读审计对象。因此准确表述是：
+作者 `Cell_cluster.R` 已在其指定的 `FP200000343BR_C4_5_P4` 上真实执行。执行前由脚本自动对五处 Seurat 6 API 不兼容处应用补丁，并保留原始仓库作为 `external/` 下的只读审计对象。因此准确表述是：
 
-> 作者原始脚本在重建兼容输入并应用三处明确的 Seurat 6 兼容补丁后成功执行，不是未经修改的原样执行。
+> 作者原始脚本在重建兼容输入并应用五处明确的 Seurat 6 兼容补丁后成功执行，不是未经修改的原样执行。
 
 作者 `Harmony.R` 的核心组织逻辑用于多切片整合：单切片对象、合并、高变基因、PCA、Harmony、UMAP、邻居图与 resolution 0.5 聚类。当前脚本重新实现了 I/O 与绘图，但没有把作者的主算法替换成另一套工具。
 

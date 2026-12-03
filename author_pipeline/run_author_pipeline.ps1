@@ -87,6 +87,7 @@ if (-not $SkipOriginalCell) {
 }
 
 $scripts = @(
+    "00_environment.R",
     "01_build_seurat.R",
     "10_tune_clusters.R",
     "02_core_figures.R",

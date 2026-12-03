@@ -36,3 +36,14 @@ def test_result_figure_directory_is_pdf_only() -> None:
     assert files
     assert all(path.suffix.lower() == ".pdf" for path in files)
     assert all(path.stat().st_size > 0 for path in files)
+
+
+def test_author_spatial_marker_patch_is_nonempty() -> None:
+    path = (
+        ROOT
+        / "author_pipeline"
+        / "results"
+        / "author_code_validation"
+        / "markers_0.5.spatial.txt"
+    )
+    assert path.stat().st_size > 1_000

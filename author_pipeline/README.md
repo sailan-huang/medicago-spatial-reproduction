@@ -1,7 +1,7 @@
 # Author-code-oriented reproduction
 
-This directory expands the original single-section demonstration into a
-multi-section reproduction using all 20 public Medicago nodule sections.
+This directory contains the final multi-section reproduction using all 20
+public Medicago nodule sections.
 
 ## Data used
 
@@ -34,12 +34,15 @@ The main integrated workflow follows the author `Harmony.R` and
 6. compare clusters to the author's tissue annotation.
 
 The author `Cell_cluster.R` is also executed on the exact sample it names,
-`FP200000343BR_C4_5_P4`, with reconstructed compatible input. Three small
+`FP200000343BR_C4_5_P4`, with reconstructed compatible input. Five small
 compatibility patches are required by current Seurat:
 
 - the removed `min.cells` argument of `SCTransform`;
 - the renamed `selection.method` argument of `SpatiallyVariableFeatures`;
+- the deprecated `slot` argument renamed to `layer`;
 - the renamed marker column `avg_logFC` -> `avg_log2FC`.
+- reconstruction of the normalized Spatial `data` layer expected by the
+  original second marker test, with an explicit `layer = "data"` selection.
 
 No core analysis choice is replaced by a different algorithm in that run.
 

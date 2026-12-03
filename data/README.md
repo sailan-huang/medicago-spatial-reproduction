@@ -1,27 +1,19 @@
 # Data provenance
 
-The binary input files are intentionally excluded from Git. The lightweight
-single-section audit uses `python scripts/download_data.py`; the complete
-multi-section reproduction uses `python scripts/download_full_data.py`.
+Binary inputs are intentionally excluded from Git. They are downloaded locally
+by the scripts in this repository and are not redistributed.
 
-| File | Source | Purpose |
+| Path | Source | Purpose |
 |---|---|---|
-| `FP200000569BR_C5_bottom4_MXP3.h5ad` | [CNGB STOmics STAMRN](https://db.cngb.org/stomics/stamrn/download/) | Public P3 spatial count matrix, coordinates and author labels |
-| `Mt_gene_Acronyms_IDs_latest.xlsx` | [Medicago Mt5.0 genome portal](https://medicago.toulouse.inrae.fr/MtrunA17r5.0-ANR/) | Gene acronym to locus-ID mapping |
-| `cell2026_mmc2.xlsx` | [Cell supplementary material](https://ars.els-cdn.com/content/image/1-s2.0-S0092867426008652-mmc2.xlsx) | Tables S1-1 to S1-6, including cell-type marker evidence |
-| `data/full_nodule/*.h5ad` | CNGB STOmics STAMRN | All 20 public P1-P5 nodule sections; 20,883 bins and 40,160 shared genes |
-| `data/root_tip/*.h5ad` | CNGB STOmics STAMRN | Four public root-tip sections used for the root-versus-nodule comparison |
-| `cell2026_mmc1-mmc6` | Cell supplementary material | Additional table replots and TF/regulatory summaries |
+| `data/full_nodule/*.h5ad` | [CNGB STOmics STAMRN](https://db.cngb.org/stomics/stamrn/download/) | 20 public P1-P5 nodule sections; 20,883 bins and 40,160 shared genes |
+| `data/root_tip/*.h5ad` | CNGB STOmics STAMRN | Four root-tip sections for the root-versus-nodule comparison |
+| `data/external/cell2026_mmc1-mmc6` | Cell supplementary material | Published marker, GO, WGCNA and TF tables |
+| `data/external/Mt_gene_Acronyms_IDs_latest.xlsx` | [Medicago Mt5.0 portal](https://medicago.toulouse.inrae.fr/MtrunA17r5.0-ANR/) | Gene acronym to locus-ID mapping |
 
-All downloads are checked against the SHA-256 values in
-[`config/analysis.yaml`](../config/analysis.yaml). The upstream data and
-annotation are not covered by this repository's MIT license.
+The full nodule objects contain 42 more bins than the 20,841 cells summarized
+in Table S1-3. The reproduction keeps all public bins and records this upstream
+difference instead of deleting bins without a documented criterion.
 
-The Medicago portal currently serves an incomplete TLS certificate chain in some
-CI environments. TLS verification is disabled only for that explicit hostname;
-the downloaded file must still match the pinned SHA-256 digest.
-
-The sample file is an author-processed object. Reproducing analyses from this
-file is not equivalent to repeating FASTQ filtering, genome alignment or
-count-matrix construction.
-
+The source paper PDF is stored locally for classroom study but excluded from
+the public Git repository. Upstream data and supplementary files remain under
+their original terms and are not covered by this repository's MIT license.

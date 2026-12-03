@@ -128,6 +128,13 @@ def main() -> None:
     )
     level_counts = coverage["reproduction_level"].value_counts().to_dict()
     data_inventory = input_inventory()
+    software_versions: dict[str, str] = {}
+    software_path = TABLES / "software_versions.csv"
+    if software_path.exists():
+        software = pd.read_csv(software_path)
+        software_versions = dict(
+            zip(software["software"], software["version"], strict=False)
+        )
     summary = {
         "generated_on": date.today().isoformat(),
         "paper": {
@@ -144,7 +151,7 @@ def main() -> None:
             "repository": "https://github.com/XiangSH111/Legume_Spatial_Atlas",
             "commit": actual_commit,
             "original_cell_cluster_sample": "FP200000343BR_C4_5_P4",
-            "execution_status": "completed with three documented Seurat 6 compatibility patches",
+            "execution_status": "completed with five documented Seurat 6 compatibility patches",
         },
         "data": {
             "public_nodule_files": 20,
@@ -157,13 +164,20 @@ def main() -> None:
             "files": data_inventory,
         },
         "integration": {
-            "method": "Seurat 6.0.1 + Harmony 2.0.5, 2,000 HVGs, 30 PCs, resolution 0.5",
+            "method": "Seurat 6.0.1 + Harmony 2.0.5, 2,000 HVGs, benchmark-calibrated clustering",
+            "selected_parameters": {
+                "harmony_dims": 20,
+                "k_param": 10,
+                "resolution": 0.2,
+                "algorithm": "Louvain",
+            },
             "cells": len(metadata),
             "clusters": int(metadata["seurat_clusters"].nunique()),
             "author_tissue_labels": int(metadata["author_organ"].nunique()),
             "ari_vs_author_tissue": round(float(ari), 6),
             "nmi_vs_author_tissue": round(float(nmi), 6),
         },
+        "software_versions": software_versions,
         "coverage": {
             "levels": level_counts,
             "rows": len(coverage),

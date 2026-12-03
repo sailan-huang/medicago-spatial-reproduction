@@ -124,6 +124,8 @@ def validate() -> None:
     )
     assert (TABLES / "author_code_manifest.tsv").stat().st_size > 500
     assert (VALIDATION / "markers_0.5.txt").stat().st_size > 1_000
+    assert (VALIDATION / "markers_0.5.spatial.txt").stat().st_size > 1_000
+    assert (TABLES / "software_versions.csv").stat().st_size > 100
 
     print(
         "Author results validated:",

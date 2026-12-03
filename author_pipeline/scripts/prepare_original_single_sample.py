@@ -26,6 +26,10 @@ def apply_seurat6_compatibility_patches(source: str) -> str:
             'SpatiallyVariableFeatures(adata, method = "moransi")',
         ),
         (
+            'FindSpatiallyVariableFeatures(adata, assay = "SCT", slot = "scale.data"',
+            'FindSpatiallyVariableFeatures(adata, assay = "SCT", layer = "scale.data"',
+        ),
+        (
             'top10 <- adata.markers %>% group_by(cluster) %>% top_n(n = 10, wt = avg_logFC)\n'
             "DoHeatmap(adata, features = top10$gene) + NoLegend()",
             "# Compatibility patch: current Seurat renamed avg_logFC to avg_log2FC.\n"
@@ -34,6 +38,23 @@ def apply_seurat6_compatibility_patches(source: str) -> str:
             'DefaultAssay(adata) <- "SCT"\n'
             "adata <- ScaleData(adata, features = unique(top10$gene), verbose = FALSE)\n"
             'DoHeatmap(adata, features = unique(top10$gene), slot = "scale.data") + NoLegend()',
+        ),
+        (
+            'adata.markers.spatial <- FindAllMarkers(object = adata,\n'
+            '                                 assay="Spatial",\n'
+            "                                 only.pos = T,\n"
+            "                                 min.pct = 0.5,\n"
+            "                                 logfc.threshold = 0.5)",
+            "# Compatibility patch: restore the normalized Spatial `data` layer\n"
+            "# expected by the original marker-test code, then select it explicitly.\n"
+            'DefaultAssay(adata) <- "Spatial"\n'
+            'adata <- NormalizeData(adata, assay = "Spatial", verbose = FALSE)\n'
+            "adata.markers.spatial <- FindAllMarkers(object = adata,\n"
+            '                                 assay = "Spatial",\n'
+            '                                 layer = "data",\n'
+            "                                 only.pos = TRUE,\n"
+            "                                 min.pct = 0.5,\n"
+            "                                 logfc.threshold = 0.5)",
         ),
     ]
     patched = source
